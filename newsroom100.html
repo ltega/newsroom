@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071522">
+<title>News Room Italia · World — RSS personalizzabili · 200 News</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--surface:#102239;--surface2:#152b44;--border:#2a4561;--text:#f2f7fc;--muted:#a9bfd4;--accent:#54caff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#0b1c30;border-bottom:1px solid var(--border);padding:9px 13px;flex:none}h1{font-size:clamp(17px,2.5vw,23px);margin:0;letter-spacing:.15px}h1 span{color:var(--accent)}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}button,select{font:inherit;background:#26425d;color:white;border:1px solid #617c99;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover{background:#315779}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #65d4ff;outline-offset:2px}.clock{font-weight:750;font-variant-numeric:tabular-nums;font-size:18px;margin-right:4px}.meta{padding:7px 13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;background:#0b192a;border-bottom:1px solid var(--border);color:var(--muted);font-size:12px}.meta strong{color:#e7f5ff}.meta .right{white-space:nowrap}
+main{flex:1;min-height:0;padding:8px;display:flex;flex-direction:column}.feed{border:1px solid var(--border);background:var(--surface);border-radius:9px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#4c6686 #102239;scrollbar-width:thin}.article{padding:11px 13px;border-bottom:1px solid #2b435e;display:flex;align-items:flex-start;gap:11px}.article:hover{background:#192e46}.num{color:#668aa7;font-size:11px;min-width:26px;text-align:right;padding-top:4px;font-variant-numeric:tabular-nums}.content{flex:1;min-width:0}.detail{font-size:11px;line-height:1.5;color:#9fbdd2;margin-bottom:3px;display:flex;gap:9px;flex-wrap:wrap}.detail .source{color:#60d5ff;font-weight:750}.title{font-size:14px;line-height:1.35;font-weight:620;color:#eff7ff;overflow-wrap:anywhere}.open{font-size:12px;color:#70d9ff;white-space:nowrap;text-decoration:none;border:1px solid #366584;border-radius:6px;padding:6px 8px;align-self:center}.open:hover{background:#174360}.empty{padding:24px;color:var(--muted);text-align:center}.footer{padding:5px 12px;color:#849eb8;font-size:11px;text-align:center}.sources-area{padding:0 9px 5px;color:var(--muted);font-size:12px}.sources-area summary{cursor:pointer;padding:5px 3px}.source-list{display:flex;flex-wrap:wrap;gap:6px;padding:5px 0 9px}.source-link{color:#c5e7fa;border:1px solid #33506d;text-decoration:none;border-radius:5px;padding:4px 7px}.source-link.down{color:#edb6a5;border-color:#765245}.source-link.ok{color:#b5f1dc;border-color:#346456}
+@media(max-width:670px){header{padding:7px 9px}.meta{padding:5px 9px}button{padding:6px 9px}.article{padding:9px 8px;gap:8px}.title{font-size:13px}.open{font-size:11px;padding:5px}.num{min-width:21px}}@media(max-height:520px){header{padding:4px 10px}.meta{padding:4px 10px}main{padding:5px}.article{padding:8px 11px}.detail{margin-bottom:1px}}
+
+/* Tablet: lettura e comandi ingranditi del 25% */
+@media (pointer:coarse) and (min-width:671px), (min-width:671px) and (max-width:1100px){
+ body{font-size:17.5px}
+ h1{font-size:clamp(21.25px,3.125vw,28.75px)}
+ .clock{font-size:22.5px}
+ header{padding:11px 16px;gap:12px}
+ button,select{padding:10px 15px;border-radius:9px}
+ .controls{gap:9px}
+ .meta{font-size:15px;padding:9px 16px}
+ main{padding:10px}
+ .article{padding:14px 16px;gap:14px}
+ .num{font-size:13.75px;min-width:33px;padding-top:5px}
+ .detail{font-size:13.75px;gap:11px;margin-bottom:4px}
+ .title{font-size:17.5px;line-height:1.35}
+ .open{font-size:15px;padding:8px 10px}
+ .footer{font-size:13.75px;padding:6px 15px}
+ .sources-area{font-size:15px;padding:0 11px 6px}
+ .source-link{padding:5px 9px}
+ .empty{font-size:17.5px}
+}
+
+/* R5 — testi delle notizie +20%, testata blu invariata, righe compatte */
+/* I selettori sono limitati al flusso delle notizie: header e barra blu non cambiano. */
+.feed .article{padding:6px 10px;gap:8px;align-items:flex-start}
+.feed .num{font-size:13.2px;min-width:25px;padding-top:2px;line-height:1.25}
+.feed .detail{font-size:13.2px;line-height:1.2;gap:7px;margin-bottom:2px}
+.feed .title{font-size:16.8px;line-height:1.24;overflow-wrap:anywhere}
+.feed .open{font-size:14.4px;padding:5px 7px;line-height:1.2;flex-shrink:0}
+@media (pointer:coarse) and (min-width:671px), (min-width:671px) and (max-width:1100px){
+ .feed .article{padding:7px 11px;gap:9px}
+ .feed .num{font-size:16.5px;min-width:30px;padding-top:2px}
+ .feed .detail{font-size:16.5px;line-height:1.22;gap:8px;margin-bottom:2px}
+ .feed .title{font-size:21px;line-height:1.24}
+ .feed .open{font-size:18px;padding:6px 8px;line-height:1.2}
+}
+@media(max-width:670px){
+ .feed .article{padding:6px 7px;gap:6px}
+ .feed .title{font-size:15.6px;line-height:1.23}
+ .feed .open{font-size:13.2px;padding:5px}
+}
+
+/* R7 — sottopagina impostazioni e dimensioni testo personalizzabili */
+.feed .title{font-size:calc(16.8px * var(--news-scale,1))}
+.feed .detail,.feed .num{font-size:calc(13.2px * var(--news-scale,1))}
+.feed .open{font-size:calc(14.4px * var(--news-scale,1))}
+@media (pointer:coarse) and (min-width:671px), (min-width:671px) and (max-width:1100px){
+ .feed .title{font-size:calc(21px * var(--news-scale,1))}
+ .feed .detail,.feed .num{font-size:calc(16.5px * var(--news-scale,1))}
+ .feed .open{font-size:calc(18px * var(--news-scale,1))}
+}
+@media(max-width:670px){.feed .title{font-size:calc(15.6px * var(--news-scale,1))}}
+#settings-page[hidden],#news-page[hidden]{display:none!important}
+#settings-page{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden}
+.settings-head{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#0b1c30;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.settings-head h2{font-size:clamp(19px,2.4vw,25px);margin:0;flex:1}
+.settings-body{overflow:auto;padding:16px;flex:1;overscroll-behavior:contain}
+.settings-inner{max-width:1050px;margin:auto}
+.settings-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.settings-toolbar button{min-width:52px;font-size:17px;font-weight:700}
+.settings-note{color:var(--muted);font-size:14px;line-height:1.5}
+.settings-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:16px}
+.settings-panel h3{margin:0 0 10px;font-size:18px}
+.settings-count{font-weight:700;color:var(--accent);margin-right:auto}
+.settings-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.settings-group{border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:12px}
+.settings-group h3{font-size:16px;margin:0 0 9px;color:#9bdfff}
+.settings-option{display:flex;gap:11px;align-items:center;padding:8px 4px;border-bottom:1px solid #263c53;cursor:pointer;font-size:15px}
+.settings-option:last-child{border-bottom:0}
+.settings-option input{width:22px;height:22px;flex:0 0 22px;accent-color:#54caff;cursor:pointer}
+.settings-option span{overflow-wrap:anywhere}
+#font-size-value{min-width:65px;text-align:center;font-size:18px;font-weight:700}
+@media(max-width:670px){.settings-body{padding:10px}.settings-head{padding:9px}.settings-toolbar button{padding:8px 10px}}
+</style></head><body>
+<header><h1>● NEWS <span>ROOM · ITALIA / WORLD</span></h1><div class="controls"><span class="clock" id="clock">--:--</span><button type="button" id="refresh">↻ Aggiorna</button><button type="button" id="settings-open">⚙ Impostazioni</button><button type="button" id="full">⛶ Schermo intero</button></div></header>
+<div class="meta"><span><strong id="count">0</strong> / 200 notizie · <strong id="ok">0</strong> / <strong id="active-count">68</strong> feed · aggiornamento ogni <strong>2 minuti</strong></span><span class="right" id="last">In attesa del primo controllo</span></div>
+<main><section class="feed" id="feed" aria-label="Tutte le notizie in ordine cronologico"><div class="empty" id="initial">Caricamento notizie dalle testate internazionali…</div></section></main>
+<div class="sources-area"><details><summary id="source-summary">Fonti RSS attive: <span id="source-summary-count">68</span> · Mostra stato e collegamenti ai siti</summary><div class="source-list" id="source-list"></div></details></div>
+<div class="footer" id="footer">Le notizie si aprono sui rispettivi siti. Gli articoli sono ordinati per data di pubblicazione.</div>
+<section id="settings-page" hidden aria-label="Impostazioni della News Room">
+  <div class="settings-head"><h2>⚙ Impostazioni News Room</h2><button type="button" id="settings-close">← Torna alle notizie</button></div>
+  <div class="settings-body"><div class="settings-inner">
+    <div class="settings-panel"><h3>Grandezza dei caratteri delle notizie</h3>
+      <div class="settings-toolbar"><button type="button" id="font-down" aria-label="Diminuisci caratteri">A−</button><span id="font-size-value">100%</span><button type="button" id="font-up" aria-label="Aumenta caratteri">A+</button><button type="button" id="font-reset">Dimensione originale</button></div>
+      <div class="settings-note">Modifica il testo delle notizie, senza cambiare la testata blu. Le preferenze vengono salvate su questo dispositivo.</div>
+    </div>
+    <div class="settings-panel"><h3>Selezione delle fonti RSS</h3><div class="settings-toolbar"><span class="settings-count" id="settings-selected-count">68 / 68 selezionate</span><button type="button" id="select-all">Seleziona tutte</button><button type="button" id="select-none">Deseleziona tutte</button></div>
+      <div class="settings-note">Spunta i siti che vuoi vedere. Le fonti deselezionate non vengono caricate e le loro notizie non compaiono. Le modifiche si applicano subito.</div>
+    </div>
+    <div id="settings-groups" class="settings-groups"></div>
+  </div></div>
+</section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sources = [["AGI · Italia","https://www.agi.it/","https://www.agi.it/rss.xml","Italia"],["Repubblica · Italia","https://www.repubblica.it/","https://www.repubblica.it/rss/homepage/rss2.0.xml","Italia"],["Il Fatto · Italia","https://www.ilfattoquotidiano.it/","https://www.ilfattoquotidiano.it/feed/","Italia"],["Il Sole 24 Ore · Economia","https://www.ilsole24ore.com/","https://www.ilsole24ore.com/rss/italia.xml","Italia"],["ANSA Marche","https://www.ansa.it/marche/","https://www.ansa.it/marche/notizie/marche_rss.xml","Italia"],["Economia Italia · Google News","https://news.google.com/","https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=it&gl=IT&ceid=IT:it","Italia"],["Euronews · Europa EN","https://www.euronews.com/","https://www.euronews.com/rss","Europa"],["Euronews · Business EN","https://www.euronews.com/business","https://www.euronews.com/rss?level=theme&name=business","Economia"],["DW · Europa EN","https://www.dw.com/en/","https://rss.dw.com/xml/rss-en-all","Europa"],["NPR · USA EN","https://www.npr.org/","https://feeds.npr.org/1001/rss.xml","USA"],["NY Times · Economia EN","https://www.nytimes.com/section/business/economy","https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml","Economia"],["MarketWatch · Markets EN","https://www.marketwatch.com/","https://feeds.content.dowjones.io/public/rss/mw_topstories","Economia"],["France 24 · EN","https://www.france24.com/en/","https://www.france24.com/en/rss","Europa"],["Le Monde · EN","https://www.lemonde.fr/en/","https://www.lemonde.fr/en/rss/une.xml","Europa"],["Tagesschau · DE","https://www.tagesschau.de/","https://www.tagesschau.de/index~rss2.xml","Europa"],["Der Spiegel · DE","https://www.spiegel.de/","https://www.spiegel.de/schlagzeilen/index.rss","Europa"],["The Moscow Times · EN","https://www.themoscowtimes.com/","https://www.themoscowtimes.com/rss/news","Mondo"],["Jerusalem Post · EN","https://www.jpost.com/","https://www.jpost.com/rss/rssfeedsfrontpage.aspx","Israele"],["Al Jazeera · EN","https://www.aljazeera.com/","https://www.aljazeera.com/xml/rss/all.xml","Mondo"],["NY Times · World EN","https://www.nytimes.com/section/world","https://rss.nytimes.com/services/xml/rss/nyt/World.xml","Mondo"],["NBC News · USA EN","https://www.nbcnews.com/","https://feeds.nbcnews.com/nbcnews/public/news","USA"],["The Guardian · EN","https://www.theguardian.com/world","https://www.theguardian.com/world/rss","Mondo"],["Sky News · UK EN","https://news.sky.com/","https://feeds.skynews.com/feeds/rss/home.xml","UK"],["BBC News · World EN","https://www.bbc.com/news/world","https://feeds.bbci.co.uk/news/world/rss.xml","Mondo"],["Haaretz · Israel EN","https://www.haaretz.com/","https://www.haaretz.com/srv/haaretz-latest-headlines","Israele"],["El País · España ES","https://elpais.com/","https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada","Spagna"],["La Nación · Argentina ES","https://www.lanacion.com.ar/","https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml","Argentina"],["CBS News · USA EN","https://www.cbsnews.com/","https://www.cbsnews.com/latest/rss/main","USA"],["ABC News · USA EN","https://abcnews.go.com/","https://abcnews.go.com/abcnews/topstories","USA"],["Fox News · USA EN","https://www.foxnews.com/","https://moxie.foxnews.com/google-publisher/latest.xml","USA"],["PBS News · USA EN","https://www.pbs.org/newshour/","https://www.pbs.org/newshour/feeds/rss/headlines","USA"],["TechCrunch · Tech EN","https://techcrunch.com/","https://techcrunch.com/feed/","Tech"],["The Verge · Tech EN","https://www.theverge.com/","https://www.theverge.com/rss/index.xml","Tech"],["Ars Technica · Tech EN","https://arstechnica.com/","https://feeds.arstechnica.com/arstechnica/index","Tech"],["WIRED · Tech EN","https://www.wired.com/","https://www.wired.com/feed/rss","Tech"],["TMZ · Entertainment EN","https://www.tmz.com/","https://www.tmz.com/rss.xml","Spettacolo"],["Corriere della Sera · Italia","https://www.corriere.it/","https://xml2.corriereobjects.it/rss/homepage.xml","Italia"],["La Stampa · Italia","https://www.lastampa.it/","https://www.lastampa.it/rss/copertina.xml","Italia"],["Il Post · Italia","https://www.ilpost.it/","https://www.ilpost.it/feed/","Italia"],["Avvenire · Italia","https://www.avvenire.it/","https://www.avvenire.it/rss","Italia"],["Internazionale · Italia","https://www.internazionale.it/","https://www.internazionale.it/sitemaps/rss.xml","Italia"],["arXiv · Intelligenza artificiale","https://arxiv.org/list/cs.AI/recent","https://export.arxiv.org/rss/cs.AI","Scienza"],["Arte.it","https://www.arte.it/","http://www.arte.it/rss/feed_notizie.php?lang=it","Arte"],["Artribune","https://www.artribune.com/","https://www.artribune.com/feed/","Arte"],["Exibart","https://www.exibart.com/","https://www.exibart.com/feed/","Arte"],["Flash Art Italia","https://flash---art.com/","https://flash---art.com/feed","Arte"],["ANSA Cultura","https://www.ansa.it/sito/notizie/cultura/","https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml","Cultura"],["Repubblica Cultura","https://www.repubblica.it/cultura/","https://www.repubblica.it/rss/cultura/rss2.0.xml","Cultura"],["Corriere Cultura","https://www.corriere.it/cultura/","https://xml2.corriereobjects.it/rss/cultura.xml","Cultura"],["BBC Culture","https://www.bbc.com/culture","https://www.bbc.com/culture/feed.rss","Cultura"],["Open Culture","https://www.openculture.com/","https://www.openculture.com/feed","Cultura"],["Colossal","https://www.thisiscolossal.com/","https://www.thisiscolossal.com/feed/","Arte"],["Glossy","https://www.glossy.co/","https://www.glossy.co/feed/","Moda"],["Who What Wear","https://www.whowhatwear.com/","https://feeds.whowhatwear.com/whowhatwear","Moda"],["FashionUnited","https://fashionunited.com/","https://fashionunited.com/rss-news","Moda"],["FashionNetwork","https://us.fashionnetwork.com/","https://us.fashionnetwork.com/rss/feed/us,1.xml","Moda"],["Business of Fashion","https://www.businessoffashion.com/","https://www.businessoffashion.com/feed","Moda"],["Vogue","https://www.vogue.com/","https://www.vogue.com/feed/rss","Moda"],["NYT · Style","https://www.nytimes.com/section/style","https://rss.nytimes.com/services/xml/rss/nyt/Style.xml","Moda"],["Adnkronos · Spettacoli","https://www.adnkronos.com/spettacoli/","https://www.adnkronos.com/RSS_Spettacolo.xml","Spettacolo"],["Movieplayer","https://movieplayer.it/","https://movieplayer.it/rss/homepage.xml","Cinema"],["Ciak Magazine","https://www.ciakmagazine.it/","https://www.ciakmagazine.it/feed/","Cinema"],["Variety","https://variety.com/","https://variety.com/feed/","Spettacolo"],["Hollywood Reporter","https://www.hollywoodreporter.com/","https://www.hollywoodreporter.com/feed/","Spettacolo"],["Vulture","https://www.vulture.com/","https://www.vulture.com/feeds/flipboard.rss","Spettacolo"],["Dazed","https://www.dazeddigital.com/","https://www.dazeddigital.com/rss","Moda"],["Gossip e TV","https://www.gossipetv.com/","https://www.gossipetv.com/feed","Spettacolo"],["Page Six","https://pagesix.com/","https://pagesix.com/feed/","Spettacolo"]];
+const MAX_NEWS=200, REFRESH_MS=120000, ITEMS_PER_FEED=28, MAX_PARALLEL=8;
+const feed=document.getElementById('feed'),statusEl=document.getElementById('footer');
+const storeKey='newsroom-68-v1', prefsKey='newsroom-r7-preferenze';let byFeed=new Map(),states=new Map(),busy=false,queued=false,run=0;
+let disabledSources=new Set(),newsScale=1;
+try{const prefs=JSON.parse(localStorage.getItem(prefsKey)||'{}');if(Array.isArray(prefs.disabled))disabledSources=new Set(prefs.disabled.filter(x=>sources.some(s=>s[0]===x)));if(typeof prefs.scale==='number'&&Number.isFinite(prefs.scale))newsScale=Math.max(.7,Math.min(1.8,prefs.scale));}catch(e){}
+function selectedSources(){return sources.filter(s=>!disabledSources.has(s[0]))}
+function savePrefs(){try{localStorage.setItem(prefsKey,JSON.stringify({disabled:[...disabledSources],scale:newsScale}))}catch(e){}}
+function applyFont(){document.documentElement.style.setProperty('--news-scale',newsScale);$('font-size-value').textContent=Math.round(newsScale*100)+'%';}
+function updateSelectedCount(){const n=selectedSources().length;$('active-count').textContent=n;$('source-summary-count').textContent=n;$('settings-selected-count').textContent=n+' / '+sources.length+' selezionate';}
+function changeSelection(name,enabled){if(enabled)disabledSources.delete(name);else disabledSources.add(name);states.delete(name);savePrefs();updateSelectedCount();render();refresh();}
+function buildSettings(){const container=$('settings-groups');container.replaceChildren();const groups=new Map();for(const source of sources){const category=source[3]||'Altre';if(!groups.has(category))groups.set(category,[]);groups.get(category).push(source)}for(const [category,entries] of groups){const section=node('section','settings-group'),h=node('h3','',category);section.append(h);for(const [name,home] of entries){const label=node('label','settings-option');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!disabledSources.has(name);cb.addEventListener('change',()=>changeSelection(name,cb.checked));const span=node('span','',name);label.append(cb,span);section.append(label)}container.append(section)}}
+function setAll(enabled){disabledSources=enabled?new Set():new Set(sources.map(s=>s[0]));states.clear();savePrefs();buildSettings();updateSelectedCount();render();refresh();}
+$('settings-open').addEventListener('click',()=>{$('settings-page').hidden=false;buildSettings();updateSelectedCount()});
+$('settings-close').addEventListener('click',()=>{$('settings-page').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settings-page').hidden)$('settings-page').hidden=true});
+$('font-up').addEventListener('click',()=>{newsScale=Math.min(1.8,Math.round((newsScale+.1)*100)/100);savePrefs();applyFont()});
+$('font-down').addEventListener('click',()=>{newsScale=Math.max(.7,Math.round((newsScale-.1)*100)/100);savePrefs();applyFont()});
+$('font-reset').addEventListener('click',()=>{newsScale=1;savePrefs();applyFont()});
+$('select-all').addEventListener('click',()=>setAll(true));$('select-none').addEventListener('click',()=>setAll(false));
+applyFont();updateSelectedCount();
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function safeURL(raw){try{const u=new URL(raw);return /^https?:$/.test(u.protocol)?u.href:null}catch{return null}}
+function canonical(link){try{const u=new URL(link);u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_|^(fbclid|gclid|output|ref|source)$/i.test(k))u.searchParams.delete(k);return u.href.replace(/\/$/,'')}catch{return link}}
+function dateText(ts){if(!ts)return 'Orario non disponibile';return new Date(ts).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function parseXML(xml){const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('XML non valido');const entries=[...doc.getElementsByTagName('item')];if(!entries.length)entries.push(...doc.getElementsByTagName('entry'));const get=(el,tag)=>[...el.children].find(x=>x.localName===tag)?.textContent?.trim()||'';return entries.slice(0,ITEMS_PER_FEED).map(e=>{const title=get(e,'title');const linkEl=[...e.children].find(x=>x.localName==='link');const href=safeURL(linkEl?.getAttribute('href')||get(e,'link')||get(e,'guid'));const d=get(e,'pubDate')||get(e,'published')||get(e,'updated')||get(e,'date');const ts=Date.parse(d)||0;return{title,href,ts}}).filter(x=>x.title&&x.href)}
+function parseJSON(raw){const data=JSON.parse(raw);if(!Array.isArray(data.items))throw Error('JSON non disponibile');return data.items.slice(0,ITEMS_PER_FEED).map(x=>({title:x.title||'',href:safeURL(x.link||x.guid),ts:Date.parse(x.pubDate||x.published||'')||0})).filter(x=>x.title&&x.href)}
+async function fetchText(url,ms=8500){const ac=new AbortController();const timeout=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timeout)}}
+async function loadSource(src){const [name,homepage,rss]=src;const bust=new URL(rss);bust.searchParams.set('_nr',Date.now().toString());const fresh=bust.href;const routes=[{u:'https://api.allorigins.win/raw?url='+encodeURIComponent(fresh),json:false},{u:'https://proxy.cors.dev/'+fresh,json:false},{u:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss),json:true}];let error='';for(const route of routes){try{const body=await fetchText(route.u);const items=route.json?parseJSON(body):parseXML(body);if(items.length)return items.map(x=>({...x,source:name}));error='Feed vuoto'}catch(e){error=String(e.message||e)}}throw Error(error||'Feed non raggiungibile')}
+function combine(){const uniq=new Map();const now=Date.now();for(const [feedName,items] of byFeed.entries())if(!disabledSources.has(feedName))for(const x of items){if(!x.title||!x.href)continue;if(x.ts>now+3600000)continue;const k=canonical(x.href);const old=uniq.get(k);if(!old||x.ts>old.ts)uniq.set(k,x)}return [...uniq.values()].sort((a,b)=>(b.ts||0)-(a.ts||0)||a.source.localeCompare(b.source)).slice(0,MAX_NEWS)}
+function render(keepScroll=true){const y=feed.scrollTop;const list=combine();const frag=document.createDocumentFragment();if(!list.length){frag.append(node('div','empty','Nessuna notizia disponibile. Premi Aggiorna oppure verifica i collegamenti alle testate.'))}else list.forEach((x,i)=>{const a=node('div','article');a.append(node('span','num',String(i+1)));const content=node('div','content');const detail=node('div','detail');detail.append(node('span','source',x.source),node('span','',dateText(x.ts)));content.append(detail,node('div','title',x.title));a.append(content);const button=node('a','open','Apri ↗');button.href=x.href;button.target='_blank';button.rel='noopener noreferrer';button.setAttribute('aria-label','Apri notizia: '+x.title);a.append(button);frag.append(a)});feed.replaceChildren(frag);if(keepScroll)feed.scrollTop=y;$('count').textContent=list.length;$('ok').textContent=[...states.entries()].filter(([name,x])=>x==='ok'&&!disabledSources.has(name)).length;const sourceList=$('source-list');sourceList.replaceChildren();for(const [name,home] of selectedSources()){const a=node('a','source-link '+(states.get(name)||''),name);a.href=home;a.target='_blank';a.rel='noopener noreferrer';a.title=states.get(name)==='down'?'Feed temporaneamente non raggiunto':'Apri il sito';sourceList.append(a)}}
+function save(){try{const serialized=JSON.stringify([...byFeed.entries()]);localStorage.setItem(storeKey,serialized)}catch(e){}}
+function restore(){try{const raw=JSON.parse(localStorage.getItem(storeKey)||'null');if(Array.isArray(raw))for(const entry of raw){if(Array.isArray(entry)&&Array.isArray(entry[1])&&sources.some(s=>s[0]===entry[0]))byFeed.set(entry[0],entry[1].slice(0,ITEMS_PER_FEED))}}catch(e){}}
+async function refresh(){if(busy){queued=true;return}busy=true;run++;const thisRun=run;const active=selectedSources();const total=active.length;const btn=$('refresh');btn.disabled=true;btn.textContent='↻ Aggiorno…';statusEl.textContent='Controllo di '+total+' feed in corso…';let cursor=0,success=0,fail=0,done=0;const worker=async()=>{while(cursor<active.length){const source=active[cursor++];if(disabledSources.has(source[0]))continue;try{const news=await loadSource(source);if(!disabledSources.has(source[0])){byFeed.set(source[0],news);states.set(source[0],'ok');success++}}catch(e){if(!disabledSources.has(source[0])){states.set(source[0],'down');fail++}}done++;if(thisRun===run){$('last').textContent=done+'/'+total+' controllati';render()}}};try{await Promise.all(Array.from({length:Math.min(MAX_PARALLEL,total)},worker));save();render();$('last').textContent='Controllo: '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});statusEl.textContent=total===0?'Nessun feed selezionato: apri Impostazioni per attivare le fonti.':success+' feed raggiunti · '+fail+' non disponibili (i titoli già caricati restano visibili) · Notizie ordinate per data di pubblicazione.'}finally{busy=false;btn.disabled=false;btn.textContent='↻ Aggiorna';if(queued){queued=false;refresh()}}}
+$('refresh').addEventListener('click',()=>refresh());$('full').addEventListener('click',()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{})});
+function clock(){ $('clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}clock();setInterval(clock,1000);restore();render(false);refresh();setInterval(()=>{if(!document.hidden)refresh()},REFRESH_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('online',()=>refresh());
+</script></body></html>
