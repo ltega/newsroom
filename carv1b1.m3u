@@ -1,0 +1,51 @@
+#EXTM3U
+#EXTINF:-1,Antenna 1 · RM — Roma (IT)
+https://a1-it.newradio.it/stream
+#EXTINF:-1,COPE Madrid — Madrid (ES)
+https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3
+#EXTINF:-1,FIP Parigi — Parigi (FR)
+https://icecast.radiofrance.fr/fip-midfi.mp3?id=radiofrance
+#EXTINF:-1,France Info — Parigi (FR)
+https://icecast.radiofrance.fr/franceinfo-midfi.mp3
+#EXTINF:-1,France Inter — Parigi (FR)
+https://icecast.radiofrance.fr/franceinter-midfi.mp3?id=openapi
+#EXTINF:-1,Giornale Radio — Milano (IT)
+https://gr.fluidstream.eu/gr1.mp3?FLID=1
+#EXTINF:-1,Jazz24 — Tacoma (US)
+https://knkx-live-a.edge.audiocdn.com/6285_128k
+#EXTINF:-1,KQED California — San Francisco (US)
+https://streams.kqed.org/kqedradio.mp3
+#EXTINF:-1,Radio 105 — Milano (IT)
+https://icecast.unitedradio.it/Radio105.mp3
+#EXTINF:-1,Radio Capital — Roma (IT)
+https://nmcdn-4c4b867c89244861ac216426883d1ad0.msvdn.net/icecastRelay/S27527655/PgDUwbWSoFKn/icecast
+#EXTINF:-1,Radio CL1 — Caltanissetta (IT)
+https://statistiche.radiocl1.com/proxy/michele/stream
+#EXTINF:-1,Radio Incontro Pesaro — Pesaro (IT)
+https://sr8.inmystream.it/proxy/radioincontro?mp=/stream
+#EXTINF:-1,Radio Popolare — Milano (IT)
+https://livex.radiopopolare.it/radiopop?type=.mp3
+#EXTINF:-1,Radio Vaticana — Città del Vaticano (VA)
+https://radio.vaticannews.va/stream-it
+#EXTINF:-1,Radiofreccia — Cologno Monzese (IT)
+https://streamingv2.shoutcast.com/radiofreccia
+#EXTINF:-1,Resonance Londra — Londra (GB)
+https://stream.resonance.fm/resonance
+#EXTINF:-1,RTL 102.5 — Cologno Monzese (IT)
+https://streamingv2.shoutcast.com/rtl-1025
+#EXTINF:-1,Sanluchino · BO — Bologna (IT)
+https://ssl.audio1.meway.tv/proxy/sanluchino?mp=%2Fstream
+#EXTINF:-1,Swiss Classic — Berna (CH)
+https://stream.srg-ssr.ch/srgssr/rsc_de/aac/192
+#EXTINF:-1,Swiss Jazz — Basilea (CH)
+https://stream.srg-ssr.ch/srgssr/rsj/aac/192
+#EXTINF:-1,USA Country — San Francisco (US)
+https://ice1.somafm.com/bootliquor-128-mp3
+#EXTINF:-1,Virgin Radio — Milano (IT)
+https://icecast.unitedradio.it/Virgin.mp3
+#EXTINF:-1,WBAI New York — New York (US)
+https://streams.pacifica.org:9000/wbai_128
+#EXTINF:-1,WFUV NYC · Rock — New York (US)
+https://onair.wfuv.org/onair-hi
+#EXTINF:-1,WKCR NYC · Jazz — New York (US)
+https://wkcr.streamguys1.com/live
