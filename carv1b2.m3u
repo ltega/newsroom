@@ -1,0 +1,15 @@
+#EXTM3U
+#EXTINF:-1,BBC World Service — Londra (GB)
+https://stream.live.vc.bbcmedia.co.uk/bbc_world_service
+#EXTINF:-1,Radio LatteMiele — Milano (IT)
+https://sr15.inmystream.it:8000/stream
+#EXTINF:-1,Radio Maria — Erba (IT)
+https://dreamsiteradiocp5.com/proxy/rmitalia
+#EXTINF:-1,Radio Monte Carlo — Milano (IT)
+http://icecast.unitedradio.it/RMC.mp3
+#EXTINF:-1,Radio Radicale — Roma (IT)
+https://live.radioradicale.it/live.mp3
+#EXTINF:-1,Radio Sportiva — Prato (IT)
+https://sportiva.inmystream.it/stream/sportiva
+#EXTINF:-1,Radio Subasio — Assisi (IT)
+https://icy.unitedradio.it/Subasio.mp3
