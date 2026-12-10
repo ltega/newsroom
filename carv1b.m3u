@@ -1,0 +1,19 @@
+#EXTM3U
+#EXTINF:-1,Sole 24 Ore TV · Audio — Milano (IT)
+https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8
+#EXTINF:-1,TGCOM24 · Audio — Cologno Monzese (IT)
+https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr.isml/index.m3u8
+#EXTINF:-1,Rai News 24 · Audio — Roma (IT)
+https://8e7439fdb1694c8da3a0fd63e4dda518.msvdn.net/rainews1/hls/playlist_mo.m3u8
+#EXTINF:-1,Euronews IT · Audio — Lione / Bruxelles (FR)
+https://cdn-euronews.akamaized.net/live/eds/euronews-it/25085/index.m3u8
+#EXTINF:-1,Al Jazeera EN · Audio — Doha (QA)
+https://live-hls-web-aje.getaj.net/AJE/index.m3u8
+#EXTINF:-1,BBC News · Audio — Londra (GB)
+https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
+#EXTINF:-1,France 24 EN · Audio — Parigi (FR)
+https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_500.m3u8
+#EXTINF:-1,DW News EN · Audio — Berlino (DE)
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+#EXTINF:-1,Sky News UK · Audio — Londra (GB)
+https://linear901-oo-hls0-prd-gtm.delivery.skycdp.com/v1/master/6404a5d732e04991ed59ac7790b61cc065c9aabd/prod-gb-lin-skynews-hls-25-web/stream06/streamPlaylist.m3u8
